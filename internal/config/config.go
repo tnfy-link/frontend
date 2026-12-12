@@ -32,7 +32,9 @@ func Default() Config {
 	//nolint:exhaustruct,mnd // default values
 	return Config{
 		HTTP: HTTPConfig{
-			Address: "127.0.0.1:3001",
+			Address:     "127.0.0.1:3001",
+			ProxyHeader: "",
+			Proxies:     []string{},
 		},
 		Queue: QueueConfig{
 			URL: "redis://localhost:6379/0",

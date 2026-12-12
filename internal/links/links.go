@@ -26,6 +26,35 @@ type Service struct {
 	timeout time.Duration
 }
 
+func New(api *api.Client, queue *queue.StatsQueue, cache Cache, log *zap.Logger, config Config) *Service {
+	if api == nil {
+		panic("api client is nil")
+	}
+
+	if queue == nil {
+		panic("queue is nil")
+	}
+
+	if cache == nil {
+		panic("cache is nil")
+	}
+
+	if log == nil {
+		panic("logger is nil")
+	}
+
+	return &Service{
+		api:   api,
+		queue: queue,
+
+		cache: cache,
+
+		log: log,
+
+		timeout: config.Timeout,
+	}
+}
+
 func (s *Service) Shorten(ctx context.Context, targetURL string) (api.Link, error) {
 	ctx, cancel := s.prepareContext(ctx)
 	defer cancel()
@@ -114,33 +143,4 @@ func (s *Service) Redirect(ctx context.Context, id, query string) error {
 
 func (s *Service) prepareContext(ctx context.Context) (context.Context, context.CancelFunc) {
 	return context.WithTimeout(ctx, s.timeout)
-}
-
-func New(api *api.Client, queue *queue.StatsQueue, cache Cache, log *zap.Logger, config Config) *Service {
-	if api == nil {
-		panic("api client is nil")
-	}
-
-	if queue == nil {
-		panic("queue is nil")
-	}
-
-	if cache == nil {
-		panic("cache is nil")
-	}
-
-	if log == nil {
-		panic("logger is nil")
-	}
-
-	return &Service{
-		api:   api,
-		queue: queue,
-
-		cache: cache,
-
-		log: log,
-
-		timeout: config.Timeout,
-	}
 }
