@@ -6,10 +6,6 @@ type API struct {
 	links *Links
 }
 
-func (a *API) Register(r fiber.Router) {
-	a.links.Register(r.Group("/links"))
-}
-
 func New(links *Links) *API {
 	if links == nil {
 		panic("links is nil")
@@ -18,4 +14,8 @@ func New(links *Links) *API {
 	return &API{
 		links: links,
 	}
+}
+
+func (a *API) Register(r fiber.Router) {
+	a.links.Register(r.Group("/links"))
 }
